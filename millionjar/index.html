@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>祝我百万梦</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="container">
+        <header class="header">
+            <h1>?? 祝我百万梦</h1>
+            <p class="subtitle">正在朝着第一个 100 万前进</p>
+        </header>
+
+        <!-- 进度条 -->
+        <section class="progress-section">
+            <div class="amounts">
+                <span class="current" id="currentAmount">￥ 0</span>
+                <span class="target" id="targetAmount">/ ￥ 1,000,000</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+            </div>
+            <div class="progress-meta">
+                <span id="progressPercent">0%</span>
+                <span id="remainingAmount">还差 ￥ 1,000,000</span>
+            </div>
+        </section>
+
+        <!-- 微信收款区 -->
+        <section class="pay-section">
+            <h2>祝我百万梦</h2>
+            <p class="pay-hint">微信扫码支持，感谢每一份心意</p>
+
+            <div class="unified-qr" onclick="openPreview()">
+                <img src="images/wechat.jpg" alt="微信收款码" class="wechat-qr">
+                <p class="qr-tip">点击放大 · 微信扫一扫</p>
+            </div>
+        </section>
+
+        <!-- 打赏墙 -->
+        <section class="wall-section">
+            <h2>打赏墙</h2>
+            <p class="wall-hint">感谢每一位支持者</p>
+            <ul id="donationWall" class="donation-wall"></ul>
+        </section>
+    </main>
+
+    <!-- 放大预览 -->
+    <div id="previewModal" class="qr-modal hidden" onclick="closePreview()">
+        <div class="qr-box" onclick="event.stopPropagation()">
+            <img src="images/wechat.jpg" alt="微信收款码" class="preview-img">
+            <p class="qr-preview-title">祝我百万梦</p>
+            <button onclick="closePreview()">关闭</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

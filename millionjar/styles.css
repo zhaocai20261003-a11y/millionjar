@@ -1,0 +1,153 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: #f5f5f7;
+    color: #1d1d1f;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+.container {
+    max-width: 680px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 20px;
+    padding: 40px 32px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+}
+
+.header { text-align: center; margin-bottom: 36px; }
+.header h1 { font-size: 2rem; font-weight: 700; margin-bottom: 8px; }
+.subtitle { color: #86868b; font-size: 1rem; }
+
+/* 进度条 */
+.progress-section { margin-bottom: 40px; }
+.amounts { display: flex; align-items: baseline; justify-content: center; gap: 6px; margin-bottom: 12px; }
+.current { font-size: 2.2rem; font-weight: 700; }
+.target { font-size: 1.1rem; color: #86868b; }
+
+.progress-track {
+    height: 16px;
+    background: #e8e8ed;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #07c160, #34c759);
+    border-radius: 999px;
+    transition: width 0.6s ease;
+}
+
+.progress-meta { display: flex; justify-content: space-between; font-size: 0.9rem; color: #86868b; }
+
+/* 收款区 */
+.pay-section {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 24px;
+    background: #f5f5f7;
+    border-radius: 16px;
+}
+
+.pay-section h2 { font-size: 1.2rem; margin-bottom: 8px; }
+.pay-hint { font-size: 0.9rem; color: #86868b; margin-bottom: 18px; }
+
+.unified-qr {
+    display: inline-block;
+    background: #fff;
+    padding: 16px;
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    cursor: zoom-in;
+    transition: transform 0.2s ease;
+}
+
+.unified-qr:hover { transform: translateY(-3px); }
+
+.wechat-qr {
+    width: 240px;
+    max-width: 100%;
+    border-radius: 12px;
+    display: block;
+    margin: 0 auto;
+}
+
+.qr-tip {
+    margin-top: 10px;
+    font-size: 0.8rem;
+    color: #86868b;
+}
+
+/* 放大弹窗 */
+.qr-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 20px;
+}
+
+.qr-modal.hidden { display: none; }
+
+.qr-box {
+    background: #fff;
+    border-radius: 20px;
+    padding: 24px;
+    text-align: center;
+    max-width: 380px;
+    width: 100%;
+}
+
+.preview-img {
+    width: 100%;
+    max-width: 300px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+.qr-preview-title {
+    margin: 12px 0 16px;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.qr-box button {
+    padding: 8px 24px;
+    border: 1px solid #d2d2d7;
+    background: #fff;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+/* 打赏墙 */
+.wall-section h2 { font-size: 1.2rem; margin-bottom: 4px; }
+.wall-hint { font-size: 0.9rem; color: #86868b; margin-bottom: 16px; }
+.donation-wall { list-style: none; }
+
+.donation-wall li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f2;
+    font-size: 0.95rem;
+}
+
+.donation-wall li:last-child { border-bottom: none; }
+.donor-name { font-weight: 600; }
+.donor-amount { color: #07c160; font-weight: 600; }
+
+@media (max-width: 480px) {
+    .container { padding: 24px 20px; }
+    .header h1 { font-size: 1.6rem; }
+    .current { font-size: 1.8rem; }
+    .wechat-qr { width: 200px; }
+}

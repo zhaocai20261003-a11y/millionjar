@@ -14,28 +14,28 @@ async function loadAndRender() {
 function render(data) {
     const current = Number(data.current) || 0;
     const target = Number(data.target) || 1000000;
-    const fmt = (n) => '£¤ ' + n.toLocaleString('zh-CN');
+    const fmt = (n) => 'ï¿¥ ' + n.toLocaleString('zh-CN');
 
     $('currentAmount').textContent = fmt(current);
     $('targetAmount').textContent = '/ ' + fmt(target);
 
     const percent = Math.min((current / target) * 100, 100);
     $('progressPercent').textContent = percent.toFixed(1) + '%';
-    $('remainingAmount').textContent = '»¹²î ' + fmt(Math.max(target - current, 0));
+    $('remainingAmount').textContent = 'è¿˜å·® ' + fmt(Math.max(target - current, 0));
     $('progressFill').style.width = percent + '%';
 
     const wall = $('donationWall');
     wall.innerHTML = '';
     const donations = data.donations || [];
     if (donations.length === 0) {
-        wall.innerHTML = '<li style="justify-content:center;color:#86868b;">»¹Ã»ÓĞÖ§³ÖÕß£¬À´×öµÚÒ»¸ö°É</li>';
+        wall.innerHTML = '<li style="justify-content:center;color:#86868b;">è¿˜æ²¡æœ‰æ”¯æŒè€…ï¼Œæ¥åšç¬¬ä¸€ä¸ªå§</li>';
         return;
     }
 
     donations.slice().reverse().forEach((d) => {
         const li = document.createElement('li');
         li.innerHTML = `
-            <span class="donor-name">${escapeHtml(d.name || 'ÄäÃû')}</span>
+            <span class="donor-name">${escapeHtml(d.name || 'åŒ¿å')}</span>
             <span class="donor-amount">+${fmt(Number(d.amount) || 0)}</span>
         `;
         wall.appendChild(li);
